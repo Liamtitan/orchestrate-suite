@@ -1,0 +1,30 @@
+name: Feature request
+description: Đề xuất một outcome mới cho Orchestrate Suite.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component boundary
+      options:
+        - Portable core
+        - Optional Codex companion
+        - Public distribution
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and desired outcome
+      description: Nêu outcome thay vì chỉ mô tả implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Non-sensitive evidence
+      description: Không gửi raw transcript, credential, session identifier hoặc dữ liệu người dùng.
+    validations:
+      required: true

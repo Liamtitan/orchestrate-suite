@@ -1,0 +1,10 @@
+# Local validation caches
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Disposable local export artifacts
+*.zip
+*.tar
+*.tgz

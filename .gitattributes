@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Byte-bound runtime descriptor projected from the canonical core package.
+plugins/orchestrate-development/skills/orchestrate-development/agents/openai.yaml -text !eol whitespace=cr-at-eol

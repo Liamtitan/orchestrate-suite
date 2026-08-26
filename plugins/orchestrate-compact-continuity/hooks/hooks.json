@@ -1,0 +1,33 @@
+{
+  "description": "Optional compact continuity hooks. Installation and exact-definition trust remain explicit operator actions.",
+  "hooks": {
+    "PreCompact": [
+      {
+        "matcher": "^(manual|auto)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/scripts/compact-continuity.mjs\" capture",
+            "commandWindows": "node \"${PLUGIN_ROOT}\\scripts\\compact-continuity.mjs\" capture",
+            "timeout": 5,
+            "statusMessage": "Capturing bounded orchestrate continuity"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "^compact$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/scripts/compact-continuity.mjs\" rehydrate",
+            "commandWindows": "node \"${PLUGIN_ROOT}\\scripts\\compact-continuity.mjs\" rehydrate",
+            "timeout": 5,
+            "statusMessage": "Loading bounded orchestrate continuity"
+          }
+        ]
+      }
+    ]
+  }
+}

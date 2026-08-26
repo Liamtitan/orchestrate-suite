@@ -1,0 +1,34 @@
+{
+  "format": "orchestrate-development/companion-plugin-projection/v1",
+  "source": "package/orchestrate-compact-continuity",
+  "destination": "plugins/orchestrate-compact-continuity",
+  "mode": "BYTE_EXACT",
+  "version_source": "package/orchestrate-compact-continuity/.codex-plugin/plugin.json",
+  "source_version": "0.2.0",
+  "plugin_version": "0.2.0",
+  "source_tree_sha256": "802c5934993bba6149942772458894dd5db390f923536b936a041e1c21ea98c2",
+  "canonical_authority": "package/orchestrate-compact-continuity",
+  "distribution_disposition": "CANONICAL_PACKAGE_ONLY_NO_STAGE_D_SUCCESSOR_PORT",
+  "entries": [
+    {
+      "path": ".codex-plugin/plugin.json",
+      "bytes": 778,
+      "sha256": "b549ef31af2044fe4fe6c12c4a083dcc4ccaa70c896cf342ccdbb42a8d04043d"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2731,
+      "sha256": "f891183f8b9675f4662c2f4a7fd3f6f938cf44787ffe188aa96db4831278410a"
+    },
+    {
+      "path": "hooks/hooks.json",
+      "bytes": 1047,
+      "sha256": "d3e7043cfd7e01a39f6971919f94d953ecf2130982f9a15e96c1180950b26142"
+    },
+    {
+      "path": "scripts/compact-continuity.mjs",
+      "bytes": 18098,
+      "sha256": "3fbac7093841e2a497f4962381147d88f4f2fd24dc8e638c36fa97a3539cbeda"
+    }
+  ]
+}

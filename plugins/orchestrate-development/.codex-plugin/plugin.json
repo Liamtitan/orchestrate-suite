@@ -1,0 +1,21 @@
+{
+  "name": "orchestrate-development",
+  "version": "0.2.0",
+  "description": "A lean six-phase development workflow for non-trivial software tasks.",
+  "author": {
+    "name": "Liamtitan"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Orchestrate Development",
+    "shortDescription": "Lean six-phase development workflow",
+    "longDescription": "Understand, decide, plan, execute, review, verify, and resume non-trivial software tasks with explicit scope, authority, and evidence.",
+    "developerName": "Liamtitan",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": "Use $orchestrate-development to understand, deliver, review, verify, and resume this software task."
+  }
+}

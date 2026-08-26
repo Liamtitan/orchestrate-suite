@@ -1,0 +1,4 @@
+interface:
+  display_name: "Orchestrate Development"
+  short_description: "Lean six-phase development workflow"
+  default_prompt: "Use $orchestrate-development to understand, deliver, review, verify, and resume this software task."

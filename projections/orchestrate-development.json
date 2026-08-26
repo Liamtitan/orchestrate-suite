@@ -1,0 +1,73 @@
+{
+  "format": "orchestrate-development/core-plugin-projection/v1",
+  "source": "package/orchestrate-development",
+  "destination": "plugins/orchestrate-development/skills/orchestrate-development",
+  "mode": "BYTE_EXACT",
+  "version_source": "VERSION",
+  "source_version": "v0.2.0",
+  "plugin_version": "0.2.0",
+  "source_tree_sha256": "945462e450f60c2d512db9d0f7527753f83c7a91f2f04bae21e0424301231e56",
+  "canonical_authority": "package/orchestrate-development",
+  "entries": [
+    {
+      "path": "SKILL.md",
+      "bytes": 36246,
+      "sha256": "253a0eafd9ada016218a070760f4791cc6585ef12a9efcfb6c17cf6939c131b0"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "bytes": 236,
+      "sha256": "96e0e462d6fee9abe4a10d2b1235ef5d193a2466cd7a297731c53455227f859a"
+    },
+    {
+      "path": "assets/handoff.template.md",
+      "bytes": 2468,
+      "sha256": "acb55906a00e12da43565d480c8f4bd09729ebc369e86ad2776c36d578ae0b51"
+    },
+    {
+      "path": "assets/plan.template.md",
+      "bytes": 3258,
+      "sha256": "0f79347940b004baa048d8e956ee33e92c3874aa2e90890f0fcb977d14f0a76f"
+    },
+    {
+      "path": "assets/problem.template.md",
+      "bytes": 935,
+      "sha256": "d8ea741e345f9b4ed3fa6ba476b27331c0ad9d71095963cee678016cf0c40469"
+    },
+    {
+      "path": "assets/work.template.md",
+      "bytes": 8198,
+      "sha256": "d3edc8b7bb4c9e949d9d4a35e7043a455173a55a6e4a810c4b9e48d9ee0453a9"
+    },
+    {
+      "path": "references/decide.md",
+      "bytes": 7659,
+      "sha256": "15495bf26b6abbeb3800d4f2c291ff772071c43a5927749e3694aa1fbddce1fb"
+    },
+    {
+      "path": "references/execute-slice.md",
+      "bytes": 6318,
+      "sha256": "3488b85496134f560fdcb6ff30b577e734f573027d367a2930a428c086eb7c1d"
+    },
+    {
+      "path": "references/plan-slice.md",
+      "bytes": 9459,
+      "sha256": "347ec39949a3df85a6760f4f773173eff4ffb586c7ee47d755ffc78b015db9a1"
+    },
+    {
+      "path": "references/review.md",
+      "bytes": 11700,
+      "sha256": "d98f8c57f0af08b35064ff1d8135f305d271b4b532b32356a8c2fa764f1bc45b"
+    },
+    {
+      "path": "references/understand.md",
+      "bytes": 7866,
+      "sha256": "cad04fcad9c3a71b5d2057ba218fb183404442042bfbdbc2660a25f76d1bbc0b"
+    },
+    {
+      "path": "references/verify.md",
+      "bytes": 7503,
+      "sha256": "5d91550aef75b7fd0d897ed8aff55d814666143176245ab674ac3882b7121b51"
+    }
+  ]
+}

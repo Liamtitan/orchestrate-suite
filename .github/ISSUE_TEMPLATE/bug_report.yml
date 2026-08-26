@@ -1,0 +1,40 @@
+name: Bug report
+description: Báo lỗi có thể tái hiện mà không đưa dữ liệu nhạy cảm vào public issue.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Không gửi credential, raw transcript, session identifier hoặc dữ liệu người dùng. Security findings phải đi theo SECURITY.md.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - orchestrate-development
+        - orchestrate-compact-continuity
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: v0.2.0
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and observed outcome
+      description: Mô tả ngắn gọn, đã redacted và có thể tái hiện.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Chỉ dùng fixture không nhạy cảm.
+    validations:
+      required: true

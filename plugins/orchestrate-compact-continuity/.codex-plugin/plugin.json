@@ -1,0 +1,22 @@
+{
+  "name": "orchestrate-compact-continuity",
+  "version": "0.2.0",
+  "description": "Optional bounded continuity hints for orchestrated tasks after Codex compaction.",
+  "author": {
+    "name": "Liamtitan"
+  },
+  "interface": {
+    "displayName": "Orchestrate Compact Continuity",
+    "shortDescription": "Rehydrate bounded task pointers after compact.",
+    "longDescription": "Optional Codex adapter that stores a session-bound continuity capsule in plugin data and requires live repository reconciliation before mutation.",
+    "developerName": "Liamtitan",
+    "category": "Productivity",
+    "capabilities": [
+      "Continuity",
+      "Read"
+    ],
+    "defaultPrompt": [
+      "Re-observe the live repository and resume the active orchestrated task safely."
+    ]
+  }
+}
