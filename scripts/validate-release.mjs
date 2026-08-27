@@ -45,7 +45,7 @@ const EXPECTED_FILES = new Set([
   "scripts/validate-release.mjs",
 ]);
 const CORE_TREE = "945462e450f60c2d512db9d0f7527753f83c7a91f2f04bae21e0424301231e56";
-const COMPANION_TREE = "802c5934993bba6149942772458894dd5db390f923536b936a041e1c21ea98c2";
+const COMPANION_TREE = "5e4b16e60b75fcd80840e4e31b33dd83badc0fc396740ede9d2081e3daf2575e";
 const FORBIDDEN_PATH_PARTS = [
   "archive/",
   "backups/",

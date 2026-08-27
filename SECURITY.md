@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Orchestrate Suite hiện là source-only candidate `v0.2.0`. Chỉ revision mới nhất của dòng `v0.2.x` được xem xét cho security correction; chưa có production-support commitment hoặc compatibility guarantee.
+`v0.2.x` là dòng stable hiện hành của Orchestrate Suite. Chỉ revision mới nhất của dòng này được xem xét cho security correction. Việc phát hành source không tạo support SLA, production-support commitment hoặc compatibility guarantee.
 
 ## Báo cáo lỗ hổng
 

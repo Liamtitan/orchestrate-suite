@@ -1,6 +1,6 @@
 # Orchestrate Suite
 
-Orchestrate Suite is a source-only Codex plugin distribution for carrying non-trivial software work from intent to evidence-backed completion. It combines a portable workflow control plane with an optional continuity companion for context compaction. The marketplace umbrella is `orchestrate-suite`; the stable component IDs remain `orchestrate-development` and `orchestrate-compact-continuity`, and both component manifests declare `Liamtitan` as their publisher identity.
+Orchestrate Suite is a Codex plugin distribution for carrying non-trivial software work from intent to evidence-backed completion. It combines a portable workflow control plane with an optional continuity companion for context compaction. The marketplace umbrella is `orchestrate-suite`; the stable component IDs remain `orchestrate-development` and `orchestrate-compact-continuity`, and both component manifests declare `Liamtitan` as their publisher identity.
 
 ## Architecture
 
@@ -37,13 +37,30 @@ The companion adds two exact hook definitions in [`hooks.json`](plugins/orchestr
 3. `SessionStart` matches `^compact$`, revalidates the capsule binding, and emits one short `additionalContext` hint.
 4. The resumed agent must re-observe live repository state before any mutation. The hint is non-authoritative and is not a replacement for Git or task artifacts.
 
-The companion is fail-open, does not read transcripts, and does not call the network or child processes. Manual compact continuity has bounded acceptance evidence. Native automatic-compaction compatibility remains `NATIVE_AUTO_DEFERRED_COMPATIBILITY_EVIDENCE`; this repository does not claim an automatic-compaction golden result.
+The companion is fail-open, does not read transcripts, and does not call the network or child processes. Its `PreCompact` definition recognizes both manual and automatic event categories, but the host controls whether and when automatic compaction occurs. Orchestrate Suite does not define or guarantee an automatic-compaction threshold or timing.
 
 ## Source and distribution boundary
 
 The plugin trees in this repository are generated projections, not a second authoring canon. Runtime changes must originate in the canonical development source, pass review and byte-exact projection checks, and only then enter this mirror. The manifests in [`projections/`](projections/) bind each projected package inventory, byte count, SHA-256 values, and package-tree identity.
 
 Installing a plugin is a separate operator action. The continuity companion additionally requires individual review and trust of its exact hook definitions. Source checkout, validator success, and public availability grant none of those runtime permissions.
+
+## Installation
+
+The following commands use plugin syntax supported by Codex CLI `0.144.6`. Register the immutable release tag, then install the core plugin:
+
+```console
+codex plugin marketplace add Liamtitan/orchestrate-suite --ref v0.2.0
+codex plugin add orchestrate-development@orchestrate-suite
+```
+
+The continuity companion is optional:
+
+```console
+codex plugin add orchestrate-compact-continuity@orchestrate-suite
+```
+
+After installing the companion, the operator must separately review and trust its two hook definitions. Installation does not grant hook trust automatically.
 
 ## Repository layout
 
@@ -68,8 +85,6 @@ The validator enforces the exact 35-file boundary, marketplace and manifest iden
 
 Report contribution issues according to [`CONTRIBUTING.md`](CONTRIBUTING.md). Do not disclose vulnerabilities or sensitive payloads in public issues or pull requests; follow [`SECURITY.md`](SECURITY.md). Changes are recorded in [`CHANGELOG.md`](CHANGELOG.md), and the source is provided under the [MIT License](LICENSE).
 
-## Source availability and release status
+## Release
 
-Version `0.2.0` is publicly available as an exact 35-file source distribution. Public GitHub source availability is distinct from a production release, Git tag, GitHub Release, or promotion. No tag or GitHub Release has been created, and the current gate remains `Promotion: NOT_READY`; dogfood is still `DOGFOOD_NOT_COMPLETE`.
-
-A separate local validation snapshot recorded the Suite core and companion installed and enabled at `0.2.0` (`LOCAL_RUNTIME_SYNCHRONIZED_0_2_0`): core `13/13` bytes matched (`CORE_RUNTIME_INSTALLED_ENABLED_BYTE_EXACT_13_OF_13`), companion `4/4` bytes matched (`COMPANION_RUNTIME_INSTALLED_ENABLED_BYTE_EXACT_4_OF_4`), and the two companion hooks were individually reviewed and trusted with the expected matchers (`COMPANION_HOOKS_REVIEWED_TRUSTED_MATCHERS_CORRECT`). The legacy standalone skill was absent (`STANDALONE_SKILL_ABSENT`). This local snapshot does not grant installation, behavioral, release, or promotion credit.
+Version `0.2.0` is the stable release represented by this repository. The release preserves the six-phase workflow, stable component IDs, optional companion boundary, deterministic projections, and MIT licensing described above.

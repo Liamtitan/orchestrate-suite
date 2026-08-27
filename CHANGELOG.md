@@ -4,25 +4,24 @@ Các thay đổi đáng chú ý của Orchestrate Suite public release mirror đ
 
 ## Unreleased
 
-- Thêm MIT license và public community/security metadata.
-- Thêm dependency-free release validator cùng read-only GitHub Actions gate.
-- Khóa exact 35-file public boundary và categorical privacy/provenance checks.
+Chưa có thay đổi sau `v0.2.0`.
 
 ## v0.2.0
 
 - Chuẩn hóa release metadata của core `orchestrate-development` và companion
   `orchestrate-compact-continuity` về cùng version `0.2.0`.
 - Giữ nguyên runtime behavior, stable component IDs, publisher identity và
-  source-only/public-boundary policy.
+  public distribution boundary.
+- Thêm MIT license cùng public community và security metadata.
+- Thêm dependency-free release validator và read-only GitHub Actions gate.
+- Khóa deterministic 35-file boundary, projection integrity và privacy checks.
 
-Đây là source-only distribution snapshot. Public GitHub source availability
-chỉ công khai source tree; không cấp install, dogfood, production-release, tag
-hoặc promotion credit. Tag và GitHub Release vẫn cần authority riêng.
+Đây là stable release đầu tiên của Orchestrate Suite, gồm portable workflow core
+`orchestrate-development` và optional lifecycle companion
+`orchestrate-compact-continuity`.
 
 ## v0.1.0-alpha.1
 
 - Đóng gói portable six-phase core `orchestrate-development`.
 - Đóng gói optional Codex companion `orchestrate-compact-continuity` phiên bản `0.1.0+codex.20260824043732`.
 - Materialize source-only marketplace `orchestrate-suite` với core trước companion.
-
-Đây là alpha source-only candidate. Install, dogfood, public release và promotion chưa được thực hiện.
