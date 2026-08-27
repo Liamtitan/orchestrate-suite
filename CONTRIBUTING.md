@@ -4,7 +4,7 @@ Cảm ơn bạn quan tâm đến Orchestrate Suite.
 
 ## Release-mirror boundary
 
-Repository public dự kiến là generated release mirror. Các plugin trees và projection manifests không phải authoring canon thứ hai, vì vậy không sửa trực tiếp generated behavior để bỏ qua canonical review và byte-exact projection gate.
+Repository public là generated release mirror. Các plugin trees và projection manifests không phải authoring canon thứ hai, vì vậy không sửa trực tiếp generated behavior để bỏ qua canonical review và byte-exact projection gate.
 
 Trước khi đề xuất thay đổi:
 
