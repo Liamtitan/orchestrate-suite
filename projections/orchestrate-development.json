@@ -4,8 +4,8 @@
   "destination": "plugins/orchestrate-development/skills/orchestrate-development",
   "mode": "BYTE_EXACT",
   "version_source": "VERSION",
-  "source_version": "v0.2.0",
-  "plugin_version": "0.2.0",
+  "source_version": "v0.2.1",
+  "plugin_version": "0.2.1",
   "source_tree_sha256": "945462e450f60c2d512db9d0f7527753f83c7a91f2f04bae21e0424301231e56",
   "canonical_authority": "package/orchestrate-development",
   "entries": [

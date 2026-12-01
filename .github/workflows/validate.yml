@@ -22,5 +22,7 @@ jobs:
         with:
           node-version: "24"
           package-manager-cache: false
-      - name: Validate release boundary
+      - name: Validate dual-host public release boundary
         run: node scripts/validate-release.mjs
+      - name: Validate Antigravity plugin projection
+        run: node antigravity-plugin/scripts/validate-release.mjs

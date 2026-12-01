@@ -1,0 +1,120 @@
+{
+  "format": "orchestrate-development/host-capability-matrix/v1",
+  "source_version": "v0.2.1",
+  "plugin_version": "0.2.1",
+  "canonical_authority": "package/orchestrate-development",
+  "canonical_source_tree_sha256": "945462e450f60c2d512db9d0f7527753f83c7a91f2f04bae21e0424301231e56",
+  "portable_skill_tree_sha256": "7e4258573c5f0531707463178a1f30eaf1358ee1d55a5788e13f59a59bd31791",
+  "hosts": [
+    "codex",
+    "antigravity"
+  ],
+  "allowed_statuses": [
+    "LOSSLESS",
+    "ADAPTED",
+    "LOSSY",
+    "HOST_EXCLUDED",
+    "UNVERIFIED"
+  ],
+  "competing_orchestrator_signatures": [
+    "using-agent-skills",
+    "superpowers",
+    "ask-matt",
+    "ponytail",
+    "karpathy-guidelines",
+    "doubt-dev"
+  ],
+  "capabilities": [
+    {
+      "id": "six_phase_portable_core",
+      "title": "Six-phase portable orchestration core",
+      "codex": {
+        "status": "LOSSLESS",
+        "surface": "plugins/orchestrate-development/skills/orchestrate-development (11 portable files)"
+      },
+      "antigravity": {
+        "status": "LOSSLESS",
+        "surface": "plugins/orchestrate-development/skills/orchestrate-development (11 portable files)"
+      },
+      "operator_note": "Both hosts project the exact same 11 portable Markdown contracts and templates from package/orchestrate-development."
+    },
+    {
+      "id": "repository_continuity_l2",
+      "title": "Repository-backed task continuity (L2)",
+      "codex": {
+        "status": "LOSSLESS",
+        "surface": ".orchestrate/<task>/{problem,plan,work,handoff}.md"
+      },
+      "antigravity": {
+        "status": "LOSSLESS",
+        "surface": ".orchestrate/<task>/{problem,plan,work,handoff}.md"
+      },
+      "operator_note": "Durable task state lives in the target repository and always yields to live repository truth on resume."
+    },
+    {
+      "id": "project_guidance_discovery",
+      "title": "Project-level instruction and rule discovery",
+      "codex": {
+        "status": "LOSSLESS",
+        "surface": "Native AGENTS.md discovery plus repository-truth command resolution"
+      },
+      "antigravity": {
+        "status": "LOSSLESS",
+        "surface": "Native AGENTS.md, .agents/rules, and user rule injection plus repository-truth command resolution"
+      },
+      "operator_note": "No custom project-guidance wrapper is needed on either host."
+    },
+    {
+      "id": "compact_continuity_auto_rehydrate",
+      "title": "Automatic compact capsule capture and rehydration",
+      "codex": {
+        "status": "ADAPTED",
+        "surface": "Optional companion orchestrate-compact-continuity (PreCompact + SessionStart(source=compact); manual compact verified, native auto deferred)"
+      },
+      "antigravity": {
+        "status": "LOSSY",
+        "surface": "No PreCompact/SessionStart(source=compact) hook adapter bundled; relies on .orchestrate/<task>/work.md and handoff.md"
+      },
+      "operator_note": "On Antigravity, keep .orchestrate/<task>/work.md updated before invoking /compact so post-compact resume stays lossless from disk."
+    },
+    {
+      "id": "bounded_subagent_delegation",
+      "title": "Bounded specialist subagent delegation under single coordinator",
+      "codex": {
+        "status": "UNVERIFIED",
+        "surface": "Contract defined in SKILL.md; live multi-agent dogfood not yet executed on Codex"
+      },
+      "antigravity": {
+        "status": "ADAPTED",
+        "surface": "Native invoke_subagent (research read-only and isolated allowlisted self) verified across BD-L1..BD-L3"
+      },
+      "operator_note": "Subagents may answer bounded read-only or allowlisted questions, never advance phases or issue final verdicts."
+    },
+    {
+      "id": "ui_chip_descriptor",
+      "title": "Host UI prompt and chip metadata",
+      "codex": {
+        "status": "LOSSLESS",
+        "surface": "skills/orchestrate-development/agents/openai.yaml + .codex-plugin/plugin.json"
+      },
+      "antigravity": {
+        "status": "HOST_EXCLUDED",
+        "surface": "agents/openai.yaml excluded; replaced by plugin.json displayName, logo, and suggestedPrompts"
+      },
+      "operator_note": "11 portable files plus excluded agents/openai.yaml reconstruct canonical 12-file SHA-256 exactly."
+    },
+    {
+      "id": "single_coordinator_conflict_isolation",
+      "title": "Competing workflow router and overlay detection",
+      "codex": {
+        "status": "ADAPTED",
+        "surface": "Manual operator profile isolation during dogfood runs"
+      },
+      "antigravity": {
+        "status": "ADAPTED",
+        "surface": "Report-only scripts/projection-doctor.mjs checks installed plugin drift, duplicate skill shadowing, and competing coordinator skills"
+      },
+      "operator_note": "Run node scripts/projection-doctor.mjs before enabling the plugin on a new machine or workspace."
+    }
+  ]
+}

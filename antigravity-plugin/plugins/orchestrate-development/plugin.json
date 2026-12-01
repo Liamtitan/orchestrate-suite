@@ -1,0 +1,19 @@
+{
+  "name": "orchestrate-development",
+  "displayName": "Orchestrate Development",
+  "version": "0.2.1",
+  "description": "Task-centered six-phase software development workflow that preserves scope, authority, resumable state, review, and fresh verification.",
+  "author": {
+    "name": "Liamtitan"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Liamtitan/orchestrate-suite"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Use orchestrate-development to understand, plan, and deliver this task in verified slices",
+    "Resume the active task in .orchestrate/ after reconciling with live repository state",
+    "Review and verify the current changes against the approved slice contract"
+  ]
+}

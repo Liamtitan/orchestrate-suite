@@ -25,8 +25,14 @@ const MAX_TOKEN_CHARS = 256;
 const MAX_POINTER_CHARS = 512;
 const LOCK_ATTEMPTS = 50;
 const LOCK_WAIT_MS = 10;
+const LOCK_STALE_MS = 15_000;
+const CAPSULE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+const MAX_FUTURE_SKEW_MS = 60 * 1000;
 const HEX_64 = /^[a-f0-9]{64}$/;
 const SAFE_TOKEN = /^[A-Za-z0-9._:-]{1,256}$/;
+const SAFE_POINTER_SEGMENT = /^[A-Za-z0-9._-]+$/;
+const UNSAFE_UNICODE_CONTROL =
+  /[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/;
 const SENSITIVE_PATTERNS = [
   /^sk-[A-Za-z0-9_-]{8,}$/i,
   /^(?:gh[pousr]|github_pat)_[A-Za-z0-9_]{8,}$/i,
@@ -223,25 +229,92 @@ function safeToken(value) {
 }
 
 
-function findOrchestrateRoot(cwd) {
-  let current = path.resolve(cwd);
-  while (true) {
-    const candidate = path.join(current, ".orchestrate");
-    if (safeDirectoryExists(candidate)) {
-      return candidate;
-    }
-    const parent = path.dirname(current);
-    if (parent === current) {
-      return null;
-    }
-    current = parent;
+function hasGitBoundary(directoryPath) {
+  const dotGit = path.join(directoryPath, ".git");
+  if (safeDirectoryExists(dotGit)) {
+    return true;
   }
+  if (!regularFileExists(dotGit)) {
+    return false;
+  }
+  try {
+    const marker = readRegularText(dotGit, 4096).trimStart();
+    return marker.startsWith("gitdir:");
+  } catch {
+    return false;
+  }
+}
+
+
+function findOrchestrateRoot(cwd) {
+  const resolvedCwd = path.resolve(cwd);
+  const directCandidate = path.join(resolvedCwd, ".orchestrate");
+  if (safeDirectoryExists(directCandidate)) {
+    return { projectRoot: resolvedCwd, orchestrateRoot: directCandidate };
+  }
+  if (hasGitBoundary(resolvedCwd)) {
+    return null;
+  }
+  const ancestors = [];
+  let cursor = resolvedCwd;
+  let enclosingGitRoot = null;
+  while (true) {
+    const parent = path.dirname(cursor);
+    if (parent === cursor) {
+      break;
+    }
+    ancestors.push(parent);
+    if (hasGitBoundary(parent)) {
+      enclosingGitRoot = parent;
+      break;
+    }
+    cursor = parent;
+  }
+  if (!enclosingGitRoot) {
+    return null;
+  }
+  for (const candidateRoot of ancestors) {
+    const candidate = path.join(candidateRoot, ".orchestrate");
+    if (safeDirectoryExists(candidate)) {
+      return { projectRoot: candidateRoot, orchestrateRoot: candidate };
+    }
+  }
+  return null;
 }
 
 
 function within(root, candidate) {
   const relative = path.relative(root, candidate);
   return relative === "" || (!relative.startsWith("..") && !path.isAbsolute(relative));
+}
+
+
+function validRelativePointer(value) {
+  if (
+    typeof value !== "string" ||
+    value.length === 0 ||
+    value.length > MAX_POINTER_CHARS ||
+    value.startsWith("/") ||
+    value.endsWith("/") ||
+    value.includes("\\") ||
+    UNSAFE_UNICODE_CONTROL.test(value) ||
+    path.isAbsolute(value)
+  ) {
+    return false;
+  }
+  const segments = value.split("/");
+  if (
+    segments.some(
+      (segment) =>
+        segment.length === 0 ||
+        segment === "." ||
+        segment === ".." ||
+        !SAFE_POINTER_SEGMENT.test(segment),
+    )
+  ) {
+    return false;
+  }
+  return !SENSITIVE_PATTERNS.some((pattern) => pattern.test(value));
 }
 
 
@@ -262,38 +335,37 @@ function safeTaskFile(taskRoot, relativeValue) {
 }
 
 
-function pointerFrom(cwd, absolutePath) {
-  if (!absolutePath || !regularFileExists(absolutePath) || !within(cwd, absolutePath)) {
+function pointerFrom(baseRoot, absolutePath) {
+  if (!absolutePath || !regularFileExists(absolutePath) || !within(baseRoot, absolutePath)) {
     return null;
   }
-  const pointer = path.relative(cwd, absolutePath).replaceAll("\\", "/");
-  if (pointer.length === 0 || pointer.length > MAX_POINTER_CHARS || pointer.includes("..")) {
-    return null;
-  }
-  return pointer;
+  const pointer = path.relative(baseRoot, absolutePath).replaceAll("\\", "/");
+  return validRelativePointer(pointer) ? pointer : null;
 }
 
 
-function evidencePointers(cwd, rawValue) {
+function evidencePointers(baseRoot, rawValue) {
   if (
     typeof rawValue !== "string" ||
     rawValue.length === 0 ||
     rawValue.length > MAX_POINTER_CHARS ||
+    UNSAFE_UNICODE_CONTROL.test(rawValue) ||
     path.isAbsolute(rawValue)
   ) {
     return [];
   }
-  const candidate = path.resolve(cwd, rawValue);
-  const pointer = pointerFrom(cwd, candidate);
+  const candidate = path.resolve(baseRoot, rawValue);
+  const pointer = pointerFrom(baseRoot, candidate);
   return pointer ? [pointer] : [];
 }
 
 
 function discoverActiveTask(cwd) {
-  const orchestrateRoot = findOrchestrateRoot(cwd);
-  if (!orchestrateRoot) {
+  const discovery = findOrchestrateRoot(cwd);
+  if (!discovery) {
     return null;
   }
+  const { projectRoot, orchestrateRoot } = discovery;
   const active = [];
   for (const entry of readdirSync(orchestrateRoot, { withFileTypes: true })) {
     if (!entry.isDirectory() || entry.isSymbolicLink()) {
@@ -330,18 +402,18 @@ function discoverActiveTask(cwd) {
     throw new Error("PLAN_REVISION_MISMATCH");
   }
 
-  const resolvedCwd = path.resolve(cwd);
   return {
+    projectRoot,
     artifact_pointers: {
-      problem: pointerFrom(resolvedCwd, path.join(record.taskRoot, "problem.md")),
-      plan: pointerFrom(resolvedCwd, planPath),
-      work: pointerFrom(resolvedCwd, record.workPath),
-      handoff: pointerFrom(resolvedCwd, path.join(record.taskRoot, "handoff.md")),
+      problem: pointerFrom(projectRoot, path.join(record.taskRoot, "problem.md")),
+      plan: pointerFrom(projectRoot, planPath),
+      work: pointerFrom(projectRoot, record.workPath),
+      handoff: pointerFrom(projectRoot, path.join(record.taskRoot, "handoff.md")),
     },
     plan_revision: planRevision || workRevision,
     base_identity: safeToken(quotedField(planMarkdown, "Base identity")),
     active_unit: safeToken(bulletValue(activePlan, "Active unit")),
-    evidence_pointers: evidencePointers(resolvedCwd, record.state["Latest evidence"]),
+    evidence_pointers: evidencePointers(projectRoot, record.state["Latest evidence"]),
   };
 }
 
@@ -353,7 +425,7 @@ function requireSafeDirectory(directoryPath) {
 }
 
 
-function storagePaths(input) {
+function storagePaths(input, projectRoot = input.cwd) {
   const rawPluginData = process.env.PLUGIN_DATA;
   if (!rawPluginData || !path.isAbsolute(rawPluginData)) {
     throw new Error("PLUGIN_DATA_UNAVAILABLE");
@@ -362,7 +434,13 @@ function storagePaths(input) {
   mkdirSync(pluginData, { recursive: true, mode: 0o700 });
   requireSafeDirectory(pluginData);
   const sessionHash = sha256(input.session_id);
-  const cwdHash = sha256(normalizeCwd(input.cwd));
+  const normalizedCwd = normalizeCwd(input.cwd);
+  const normalizedRoot = normalizeCwd(projectRoot);
+  const cwdIdentity =
+    normalizedRoot === normalizedCwd
+      ? normalizedCwd
+      : `${normalizedCwd}\0${normalizedRoot}`;
+  const cwdHash = sha256(cwdIdentity);
   const dataRoot = path.join(pluginData, DATA_FOLDER);
   const sessionRoot = path.join(dataRoot, sessionHash);
   const folder = path.join(sessionRoot, cwdHash);
@@ -385,6 +463,23 @@ function wait(milliseconds) {
 }
 
 
+function tryClearStaleLock(lockPath) {
+  try {
+    const information = lstatSync(lockPath);
+    if (!information.isFile() || information.isSymbolicLink()) {
+      return false;
+    }
+    if (Date.now() - information.mtimeMs <= LOCK_STALE_MS) {
+      return false;
+    }
+    unlinkSync(lockPath);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+
 async function acquireLock(lockPath) {
   for (let attempt = 0; attempt < LOCK_ATTEMPTS; attempt += 1) {
     try {
@@ -392,6 +487,9 @@ async function acquireLock(lockPath) {
     } catch (error) {
       if (error?.code !== "EEXIST") {
         throw error;
+      }
+      if (tryClearStaleLock(lockPath)) {
+        continue;
       }
       await wait(LOCK_WAIT_MS);
     }
@@ -401,14 +499,7 @@ async function acquireLock(lockPath) {
 
 
 function validPointer(value) {
-  return value === null || (
-    typeof value === "string" &&
-    value.length > 0 &&
-    value.length <= MAX_POINTER_CHARS &&
-    !path.isAbsolute(value) &&
-    !value.split("/").includes("..") &&
-    !SENSITIVE_PATTERNS.some((pattern) => pattern.test(value))
-  );
+  return value === null || validRelativePointer(value);
 }
 
 
@@ -468,13 +559,17 @@ function validateCapsule(capsule, paths) {
     ) ||
     !Array.isArray(capsule.evidence_pointers) ||
     capsule.evidence_pointers.length > 4 ||
-    !capsule.evidence_pointers.every(validPointer)
+    !capsule.evidence_pointers.every(validRelativePointer)
   ) {
     throw new Error("CAPSULE_VALUES");
   }
+  const capturedAtMs =
+    typeof capsule.captured_at === "string" ? Date.parse(capsule.captured_at) : Number.NaN;
+  const nowMs = Date.now();
   if (
-    typeof capsule.captured_at !== "string" ||
-    !Number.isFinite(Date.parse(capsule.captured_at))
+    !Number.isFinite(capturedAtMs) ||
+    capturedAtMs > nowMs + MAX_FUTURE_SKEW_MS ||
+    nowMs - capturedAtMs > CAPSULE_MAX_AGE_MS
   ) {
     throw new Error("CAPSULE_TIME");
   }
@@ -522,7 +617,7 @@ async function capture(input) {
   if (!task) {
     return { continue: true };
   }
-  const paths = storagePaths(input);
+  const paths = storagePaths(input, task.projectRoot);
   const lockDescriptor = await acquireLock(paths.lock);
   try {
     const eventKey = sha256(`${input.turn_id}\0${input.trigger}`);
@@ -594,7 +689,7 @@ function rehydrate(input) {
   if (!task) {
     return { continue: true };
   }
-  const paths = storagePaths(input);
+  const paths = storagePaths(input, task.projectRoot);
   if (!regularFileExists(paths.capsule)) {
     return warning("CAPSULE_MISSING");
   }

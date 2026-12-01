@@ -1,6 +1,6 @@
 {
   "name": "orchestrate-compact-continuity",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Optional bounded continuity hints for orchestrated tasks after Codex compaction.",
   "author": {
     "name": "Liamtitan"
