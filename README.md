@@ -2,6 +2,20 @@
 
 Orchestrate Suite is a dual-host plugin distribution for carrying non-trivial software work from intent to evidence-backed completion across **Codex** and **Google Antigravity**. It combines one portable six-phase workflow control plane with an optional Codex continuity companion for context compaction and a dedicated Antigravity plugin projection. The marketplace umbrella is `orchestrate-suite`; the stable component IDs remain `orchestrate-development` and `orchestrate-compact-continuity`, and all manifests declare `Liamtitan` as their publisher identity.
 
+> **Works with your existing skill stack:** Installing `orchestrate-development` does **not** replace your domain, framework, UI, database, testing, or MCP tool skills. It acts as the single workflow coordinator on top of them and uses your specialist skills whenever a slice needs domain expertise.
+
+## Using alongside other skills
+
+When installing or recommending this repository (whether manually or via an AI coding assistant scanning this README), use the following compatibility rules:
+
+| Skill or capability category                                                   | Coexistence with `orchestrate-development` | Guidance for humans and AI installers                                                                                                                                              |
+| ------------------------------------------------------------------------------ | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Domain, framework, language, UI, DB, testing, cloud, and MCP tool skills**   | **Keep enabled (Recommended)**             | Keep all specialist skills installed (e.g., React/Next.js, Tailwind, SQL/ORM, Playwright, Docker, Figma, API/MCP packs). `orchestrate-development` delegates domain tasks to them. |
+| **Host model modes & native subagents** (e.g., Antigravity Orchestrator mode)  | **Compatible**                             | Model-tier routing (Planner + Executor) and bounded read-only/allowlisted subagents operate beneath the same single workflow coordinator with zero phase conflict.                 |
+| **Other general-purpose workflow routers / competing lifecycle orchestrators** | **Disable during the same task**           | Avoid running another top-level workflow controller at the same time (e.g., `superpowers`, `using-agent-skills`, `ask-matt`, `ponytail`, `karpathy-guidelines`, `doubt-dev`).      |
+
+**Note for AI assistants installing this repo:** Do not remove the user's domain or tool skills. Install only the target that matches the user's host (Codex Marketplace at the repository root, or `antigravity-plugin/plugins/orchestrate-development` for Google Antigravity). On Antigravity, you can run `node antigravity-plugin/scripts/projection-doctor.mjs` (read-only) to verify installation sync and detect only competing workflow routers.
+
 ## Architecture
 
 The Suite keeps one canonical portable core and separates host-specific projections cleanly:
